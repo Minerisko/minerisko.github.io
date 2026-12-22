@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hry od Mineriska</title>
+<meta name="description" content="Devět vědomostních her do prohlížeče na předhánění s kámoši.">
+<meta name="theme-color" content="#f0493e">
+<meta property="og:title" content="Hry od Mineriska">
+<meta property="og:description" content="Devět vědomostních her do prohlížeče na předhánění s kámoši.">
+<meta property="og:image" content="https://minerisko.github.io/img/nahled.jpg">
+<meta property="og:url" content="https://minerisko.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f0493e'/%3E%3Cpath d='M11 7l14 9-14 9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Dela;font-weight:400;font-display:swap;src:url(fonts/dela-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:Dela;font-weight:400;font-display:swap;src:url(fonts/dela-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}
+@font-face{font-family:Grand;font-weight:100 900;font-display:swap;src:url(fonts/grandstander-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:Grand;font-weight:100 900;font-display:swap;src:url(fonts/grandstander-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}
+@font-face{font-family:Brico;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:Brico;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}
+@font-face{font-family:Archi;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:Archi;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}
+@font-face{font-family:Sofia;font-weight:1 1000;font-display:swap;src:url(fonts/sofia-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:Sofia;font-weight:1 1000;font-display:swap;src:url(fonts/sofia-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}
+@font-face{font-family:Sansi;font-weight:800;font-display:swap;src:url(fonts/sansita-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:Sansi;font-weight:800;font-display:swap;src:url(fonts/sansita-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}
+@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(fonts/rubik-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(fonts/rubik-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f0493e;color:#26070a;font:17px/1.45 Rubik,system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 48px;padding:clamp(28px,4vw,56px) max(4vw,20px) clamp(24px,3vw,40px)}
+h1{margin:0;font-size:clamp(40px,6vw,76px);line-height:1;font-weight:900;letter-spacing:-.03em}
+header p{margin:0;max-width:26em;font-size:19px;font-weight:500}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+li{display:grid;background:var(--bg);color:var(--ink)}
+a{color:inherit}
+li a{display:flex;flex-direction:column;text-decoration:none;outline-offset:-6px}
+li a:focus-visible{outline:4px solid var(--ink)}
+img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.text{flex:1;padding:24px max(2vw,20px) 0}
+h2{margin:0 0 10px;font-size:clamp(32px,3.1vw,46px);line-height:1.05;font-weight:800}
+.text p{margin:0 0 8px;max-width:32em}
+.text .kdo{font-size:15px;font-weight:600}
+.hrat{align-self:start;margin:14px max(2vw,20px) 28px;padding:11px 26px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700}
+.g{font-family:Grand,Rubik,sans-serif;font-weight:900}
+.b{font-family:Brico,Rubik,sans-serif;letter-spacing:-.03em}
+.d{font-family:Dela,Rubik,sans-serif;font-weight:400;font-size:clamp(28px,2.7vw,40px)}
+.l{font-family:Barlow,"Arial Narrow",sans-serif;font-weight:700;font-size:clamp(38px,3.7vw,54px);line-height:.95}
+.a{font-family:Archi,Rubik,sans-serif;font-weight:900;font-stretch:125%;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.03em}
+.s{font-family:Sofia,"Arial Narrow",sans-serif;font-size:clamp(42px,4.1vw,60px);line-height:.85}
+.n{font-family:Sansi,Georgia,serif}
+footer{padding:28px max(4vw,20px) 40px;font-weight:500}
+@media(hover:hover){li a:hover .hrat{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}}
+@media(max-width:980px){
+  ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  li:last-child{grid-column:1/-1}
+  li:last-child img{aspect-ratio:2/1}
+}
+@media(max-width:560px){
+  ul{grid-template-columns:minmax(0,1fr)}
+  li:last-child img{aspect-ratio:8/5}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hry od Mineriska</h1>
+  <p>Devět vědomostních her do prohlížeče. Vyber si jednu a předháněj se s kámoši o body.</p>
+</header>
+<main>
+  <ul>
+    <li style="--bg:#a9dcc6;--ink:#12332b"><a href="https://minerisko.github.io/nejsem-lednicka/">
+      <img src="img/nejsem-lednicka.webp" width="1000" height="625" alt="">
+      <div class="text"><h2 class="g">Nejsem lednička</h2><p>Každý je potají nějaká věc v krabici. Z odpovědí ANO a NE poznej, co jsou ostatní.</p><p class="kdo">2 až 8 hráčů, i proti botům</p></div>
+      <span class="hrat">Hrát</span>
+    </a></li>
+    <li style="--bg:#ffbfa6;--ink:#2b1238"><a href="https://minerisko.github.io/hroznys/">
+      <img src="img/hroznys.webp" width="1000" height="625" alt="">
+      <div class="text"><h2 class="g">Hroznýš</h2><p>Krm hada tak, aby každé další sousto bylo větší než to předchozí.</p><p class="kdo">2 až 8 hráčů, i proti botům</p></div>
+      <span class="hrat">Hrát</span>
+    </a></li>
+    <li style="--bg:#0c3f4c;--ink:#fbf3e2"><a href="https://minerisko.github.io/jeste-slona/">
+      <img src="img/jeste-slona.webp" width="1000" height="625" alt="">
+      <div class="text"><h2 class="b">Ještě slona!</h2><p>Nakládejte na společný vor a skoč na břeh dřív, než se potopí.</p><p class="kdo">2 až 8 hráčů, i proti botům</p></div>
+      <span class="hrat">Hrát</span>
+    </a></li>
+    <li style="--bg:#0d3138;--ink:#f6ead0"><a href="https://minerisko.github.io/tiha-sveta/">
+      <img src="img/tiha-sveta.webp" width="1000" height="625" alt="" loading="lazy">
+      <div class="text"><h2 class="d">Tíha světa</h2><p>Odhadni, která planeta je těžší, a pošli sondu na maják.</p><p class="kdo">1 až 8 hráčů, i proti botům</p></div>
+      <span class="hrat">Hrát</span>
+    </a></li>
+    <li style="--bg:#f1e2b3;--ink:#1c2b3a"><a href="https://minerisko.github.io/falesna-boje/">
+      <img src="img/falesna-boje.webp" width="1000" height="625" alt="" loading="lazy">
+      <div class="text"><h2 class="l">Falešná bóje</h2><p>Hoď síť na správné místo v mapě a nenech se nachytat falešnou bójí.</p><p class="kdo">2 až 8 hráčů, i proti botům</p></div>
+      <span class="hrat">Hrát</span>
+    </a></li>
+    <li style="--bg:#ffcb1f;--ink:#0b2a36"><a href="https://minerisko.github.io/po-proudu/">
+      <img src="img/po-proudu.webp" width="1000" height="625" alt="" loading="lazy">
+      <div class="text"><h2 class="r">Po proudu</h2><p>Pusť na mapu kapku deště a sleduj, do kterého moře doteče.</p><p class="kdo">1 až 8 hráčů</p></div>
+      <span class="hrat">Hrát</span>
+    </a></li>
+    <li style="--bg:#f7a9c9;--ink:#1b1433"><a href="https://minerisko.github.io/rozrizni-svet/">
+      <img src="img/rozrizni-svet.webp" width="1000" height="625" alt="" loading="lazy">
+      <div class="text"><h2 class="a">Rozřízni svět</h2><p>Krájej slepé mapy skalpelem tak, aby města skončila na správné straně.</p><p class="kdo">1 až 8 hráčů</p></div>
+      <span class="hrat">Hrát</span>
+    </a></li>
+    <li style="--bg:#ffffff;--ink:#14233f"><a href="https://minerisko.github.io/holubi-posta/">
+      <img src="img/holubi-posta.webp" width="1000" height="625" alt="" loading="lazy">
+      <div class="text"><h2 class="s">Holubí pošta</h2><p>Leť jako holub nad mapou beze jmen a doruč dopisy do správných měst.</p><p class="kdo">1 až 8 hráčů</p></div>
+      <span class="hrat">Hrát</span>
+    </a></li>
+    <li style="--bg:#18463d;--ink:#ffffff"><a href="https://minerisko.github.io/laso-kolem-sveta/">
+      <img src="img/laso-kolem-sveta.webp" width="1000" height="625" alt="" loading="lazy">
+      <div class="text"><h2 class="n">Laso kolem světa</h2><p>Uhodni místo na glóbu a hoď kolem něj co nejmenší laso.</p><p class="kdo">U jednoho zařízení nebo na dálku se stejným kódem</p></div>
+      <span class="hrat">Hrát</span>
+    </a></li>
+  </ul>
+</main>
+<footer>Zdrojové kódy her jsou na <a href="https://github.com/Minerisko">GitHubu</a>.</footer>
+</body>
+</html>
